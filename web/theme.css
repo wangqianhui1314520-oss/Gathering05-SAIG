@@ -1,0 +1,62 @@
+/* 05 研判工作台 · 深浅双主题：浅色为默认，html[data-theme="dark"] 时切换为深色。 */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e6eef7;
+  --sub: #93a6ba;
+  --line: #2a3a4b;
+  --teal: #3bd6bd;
+  --mint: #123b37;
+  --amber: #f0a94a;
+  --violet: #a596ee;
+  --bg: #0b141e;
+  background: #0b141e;
+}
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] button,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { background: #132433; border-color: #2c4054; color: var(--ink); }
+html[data-theme="dark"] button:hover:not(:disabled),
+html[data-theme="dark"] .select:hover,
+html[data-theme="dark"] select:hover:not(:disabled) { background-color: #173040; border-color: #3d9d92; color: var(--teal); }
+html[data-theme="dark"] button.primary { background: var(--teal); border-color: var(--teal); color: #04211f; }
+html[data-theme="dark"] button.primary:hover:not(:disabled) { background-color: #5ce6cf; border-color: #5ce6cf; color: #04211f; }
+html[data-theme="dark"] header { background: #07101a; border-bottom: 1px solid #1c2c3c; }
+html[data-theme="dark"] .select { background: #132433; border-color: #2c4054; }
+html[data-theme="dark"] .select i { color: #8fa8bf; }
+html[data-theme="dark"] .card,
+html[data-theme="dark"] dialog { background: #101d2b; border-color: var(--line); box-shadow: 0 2px 4px #0006; }
+html[data-theme="dark"] .bare { color: #9fb4c9; }
+html[data-theme="dark"] .bare:hover:not(:disabled) { background: #1a2c3d; }
+html[data-theme="dark"] .switch { background: #1a2a3a; }
+html[data-theme="dark"] .switch .selected { background: #22384c; color: var(--teal); }
+html[data-theme="dark"] #drawbar { background: #3a2f14; color: #f2cf8b; }
+html[data-theme="dark"] .report .head { border-bottom-color: #223244; }
+html[data-theme="dark"] .numbers { border-bottom-color: #223244; }
+html[data-theme="dark"] .numbers div + div { border-left-color: #223244; }
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .counter { background: #1b2c3c; color: #a8bdd0; }
+html[data-theme="dark"] .badge.warn { background: #3b2d15; color: var(--amber); }
+html[data-theme="dark"] .badge.ok { background: var(--mint); color: #6fe6d3; }
+html[data-theme="dark"] .rule i { background: #123a37; }
+html[data-theme="dark"] .rule.active i { background: #3a2c12; }
+html[data-theme="dark"] .track { background: #1c2c3b; }
+html[data-theme="dark"] #segments button.current { background: #122f2c; border-color: #1f5c55; }
+html[data-theme="dark"] #segments button:hover { background: #18293a; }
+html[data-theme="dark"] #segments .empty,
+html[data-theme="dark"] #rows .empty { background: #152435; }
+html[data-theme="dark"] dialog .head,
+html[data-theme="dark"] dialog .bottom { background: #101d2b; }
+html[data-theme="dark"] dialog::backdrop { background: #020912b8; }
+html[data-theme="dark"] label { color: #a9bccf; }
+html[data-theme="dark"] input:disabled { background: #1a2939; }
+html[data-theme="dark"] #toast { background: #1f3648; }
+html[data-theme="dark"] .stage { background: #050c14; }
+html[data-theme="dark"] .viewer .head { border-bottom-color: transparent; }
+html[data-theme="dark"] #settings { color: #d7e3ef; }
+html[data-theme="dark"] button.light { color: #d7e3ef; border-left-color: #2b3d50 !important; }
+html[data-theme="dark"] #theme { color: #9fd9ce !important; }
+html[data-theme="dark"] #clear { background: transparent; border-color: transparent; }
+html[data-theme="dark"] #film button { background: #132433; }
+html[data-theme="dark"] #film small { background: #06121ecc; }
+html[data-theme="dark"] .under { color: var(--sub); }

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聚集趋势研判 · 天枢 05</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
+<script src="/samples.js" defer></script>
+<script src="/lab.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 12V6a2 2 0 0 1 2-2h6m8 0h6a2 2 0 0 1 2 2v6M4 20v6a2 2 0 0 0 2 2h6m8 0h6a2 2 0 0 0 2-2v-6" stroke="#48e2c8" stroke-width="2.6" stroke-linecap="round"/><path d="M7 16l9-7 9 7-9 7z" fill="#48e2c8"/><circle cx="16" cy="16" r="3.5" fill="#102334"/></svg>聚集趋势研判<span>05</span></div>
+ <nav><button id="workspace" class="active"><i data-icon="layout"></i>研判工作台</button><button id="archive"><i data-icon="history"></i>复核记录</button></nav>
+ <span class="spacer"></span><span id="status">连接中</span>
+ <button class="light" id="theme" type="button" aria-label="切换深浅主题" title="切换深浅主题">深色</button>
+ <button class="light" id="settings"><i data-icon="settings"></i>研判设置</button>
+</div></header>
+<main class="wrap">
+ <div class="toolbar">
+  <div class="row left">
+   <div class="select source"><i data-icon="images"></i><select id="source" aria-label="图片来源"><option value="demo">广场通行 · 合成示例</option><option value="walk">涩谷路口 · 真实样片</option><option value="local" disabled>本地图片</option></select><i data-icon="down"></i></div>
+   <button id="import" title="支持拖放 1–120 张 JPG / PNG / WebP"><i data-icon="upload"></i>导入图片</button>
+   <button class="icon" id="clear" title="清空当前图组" aria-label="清空当前图组"><i data-icon="trash"></i></button>
+   <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  </div>
+  <div class="row right">
+   <div class="select"><i data-icon="chip"></i><select id="model" aria-label="检测模型"></select><i data-icon="down"></i></div>
+   <button class="primary" id="run" disabled><i data-icon="play"></i>开始分析</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="viewer card" id="viewer">
+   <div class="head">
+    <h2><i data-icon="camera"></i><span id="sceneName">画面预览</span></h2>
+    <span class="muted mono" id="frameNo"></span>
+    <span class="spacer"></span>
+    <div class="switch"><button id="original">原图</button><button class="selected" id="marked">标注</button></div>
+    <button class="bare" id="regions"><i data-icon="draw"></i><span>区域</span></button>
+    <button class="icon bare" title="保存当前画面" aria-label="保存当前画面" id="snap"><i data-icon="snap"></i></button>
+    <button class="icon bare" title="全屏查看" aria-label="切换全屏" id="full"><i data-icon="full"></i></button>
+   </div>
+   <div id="drawbar" hidden>
+    <span id="drawtip"></span><span class="spacer"></span>
+    <button id="undo">撤销</button><button id="cancelDraw">取消</button><button id="finish" class="primary">完成</button>
+   </div>
+   <div class="stage" id="stage">
+    <canvas id="scene" width="1280" height="720" aria-label="研判画面"></canvas>
+    <div id="time" class="chip"></div>
+    <div id="flag" class="chip" hidden></div>
+    <button id="prev" title="上一张 (←)" aria-label="上一张"><i data-icon="back"></i></button>
+    <button id="next" title="下一张 (→)" aria-label="下一张"><i data-icon="forward"></i></button>
+    <div id="drop" hidden>拖放图片到此处，或点击「导入图片」</div>
+   </div>
+   <div class="under">
+    <span class="key"><b class="aqua"></b>区内</span><span class="key"><b class="grey"></b>区外</span><span class="key"><b class="gold"></b>近邻组</span><span id="exKey" class="key" hidden><b class="purple"></b>排除</span>
+    <span class="spacer"></span><span id="speed"></span>
+   </div>
+  </div>
+  <section class="card report">
+   <div class="head"><h2><i data-icon="report"></i>当前研判</h2><span class="spacer"></span><span class="badge" id="verdict">待分析</span></div>
+   <div class="reportBody">
+    <div class="numbers">
+     <div>全图人数<strong id="all">–</strong></div><div>区内人数<strong id="inside">–</strong></div><div>聚集人数<strong id="group">–</strong></div>
+    </div>
+    <div class="extra" id="extra" hidden></div>
+    <div class="analysis">
+     <h3>研判依据</h3>
+     <div id="riseRule" class="rule"><div class="row"><i data-icon="trend"></i><strong>人数突增</strong><span id="riseState"></span></div><p id="riseWhy"></p><div class="track"><div></div></div></div>
+     <div id="stayRule" class="rule"><div class="row"><i data-icon="people"></i><strong>持续围聚</strong><span id="stayState"></span></div><p id="stayWhy"></p><div class="track"><div></div></div></div>
+    </div>
+    <div class="row actions">
+     <button id="review" class="primary"><i data-icon="check"></i>人工复核</button>
+     <button id="csv"><i data-icon="download"></i>导出 CSV</button>
+    </div>
+    <button id="send" hidden>送综合看板</button>
+   </div>
+  </section>
+  <section class="card timeline">
+   <div class="head"><h2><i data-icon="chart"></i><span id="plotTitle">人数趋势</span></h2><span class="spacer"></span>
+    <span class="key"><b class="teal"></b>区内人数</span><span class="key"><b class="purple"></b>聚集人数</span>
+   </div>
+   <div id="plot" role="group" aria-label="点击趋势图定位画面"><div id="graph"></div><div id="hover" hidden></div></div>
+   <div id="film"></div>
+  </section>
+  <section class="card clips">
+   <div class="head"><h2><i data-icon="stack"></i><span id="clipTitle">提示片段</span></h2><span class="counter" id="totalClips">0</span><span class="spacer"></span><span class="muted" id="summary"></span></div>
+   <div id="segments"></div>
+  </section>
+ </div>
+ <footer><span id="progress" role="status"></span><span id="credit" hidden>涩谷路口 · Gst / CC BY-SA 3.0 · 静态抽帧</span><span>← → 切换画面</span></footer>
+</main>
+<dialog id="prefs">
+ <form id="config">
+  <div class="head"><h2><i data-icon="settings"></i>研判设置</h2><span class="spacer"></span><button class="close icon bare" type="button" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div class="content">
+   <h3>采集信息</h3>
+   <div class="fields">
+    <label>点位<select name="camera"><option value="A">A · 东门</option><option value="B">B · 西门</option><option value="C">C · 广场</option><option value="D">D · 路口</option></select></label>
+    <label>采样间隔（秒）<input name="interval" type="number" required min="0.1" max="600" step="0.1"></label>
+    <label class="wide">首张时间（示例为模拟时间）<input name="stamp" type="datetime-local" step="1" required></label>
+    <label class="wide check"><input name="independent" type="checkbox">独立图片，仅逐张统计，不判断跨帧事件</label>
+   </div>
+   <p id="intervalHint"></p>
+   <h3>触发条件</h3>
+   <div class="fields">
+    <label>增长窗口（秒）<input name="window" type="number" min="1" max="3600" required></label>
+    <label>突增阈值（人）<input name="rise" type="number" min="1" max="999" required></label>
+    <label>最小近邻组（人）<input name="minimum" type="number" min="2" max="999" required></label>
+    <label>持续时长（秒）<input name="dwell" type="number" min="0.5" max="3600" step="0.5" required></label>
+    <label>近邻半径（身高倍数）<input name="radius" type="number" min="0.2" max="2.5" step="0.01" required></label>
+    <p>持续围聚还需同一位置至少 3 次稳定观测，间隔超过 20 秒重新计时。</p>
+   </div>
+   <h3>检测与排除</h3>
+   <div class="fields">
+    <label class="wide check"><input name="precise" type="checkbox">大图切片精检（仅 YOLOX，长边超过 800 像素）</label>
+    <label class="wide check"><input name="density" type="checkbox">DM-Count 密集场景全图估算，不计入提示</label>
+    <label class="wide check"><input name="whitelist" type="checkbox">扣除紫色排除区内的行人</label>
+    <label class="wide check"><input name="timeMute" type="checkbox">启用免提示时段（起止相同为全天）</label>
+    <label>开始<input name="begin" type="time" required></label>
+    <label>结束<input name="end" type="time" required></label>
+   </div>
+  </div>
+  <div class="bottom"><button class="bare" id="reset" type="button">恢复默认参数与区域</button><span class="spacer"></span><button type="button" class="close">取消</button><button class="primary">应用设置</button></div>
+ </form>
+</dialog>
+<dialog id="zones">
+ <div class="head"><h2>编辑区域</h2><span class="spacer"></span><button class="close icon bare" aria-label="关闭"><i data-icon="x"></i></button></div>
+ <div class="content"><p>按顺序在画面上选取 3–32 个顶点。行人框底边的中点落在监测区内且未落入启用的排除区，才计入区内人数。</p>
+ <div class="row"><button id="roi" class="primary">绘制监测区</button><button id="exclude">绘制排除区</button><button id="restoreArea" class="bare">恢复默认</button></div></div>
+</dialog>
+<dialog id="audit">
+ <div class="head"><h2>人工复核</h2><span class="spacer"></span><button class="close icon bare" aria-label="关闭"><i data-icon="x"></i></button></div>
+ <form id="decision">
+  <div class="content">
+   <img id="snapshot" alt="待复核画面"><p id="evidence"></p>
+   <label>复核结论<select name="result" required><option value="">请选择</option><option>确认</option><option>误报</option><option>证据不足</option><option>已处置</option></select></label>
+   <label>复核备注<textarea maxlength="300" name="note" placeholder="补充现场情况或判断依据（选填）"></textarea></label>
+  </div>
+  <div class="bottom"><span id="saveStatus" role="status"></span><span class="spacer"></span><button type="button" class="close">取消</button><button class="primary" id="confirm">保存复核</button></div>
+ </form>
+</dialog>
+<dialog id="records">
+ <div class="head"><h2><i data-icon="history"></i>复核记录</h2><span class="spacer"></span><span class="muted">本机 · 最近 200 条</span><button class="close icon bare" aria-label="关闭"><i data-icon="x"></i></button></div>
+ <div class="content" id="rows"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
